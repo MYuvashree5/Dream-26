@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dream26</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<h1>Dream26 Prize Distribution</h1>
+
+<label>Total Amount (₹)</label>
+<input type="number" id="totalAmount" value="30000"><br><br>
+
+<label>Entry Fee (₹)</label>
+<input type="number" id="entryFee" value="50"><br><br>
+
+<button onclick="calculate()">Calculate</button>
+
+<h2>Contest Details</h2>
+<p>Total Members: <span id="members"></span></p>
+<p>Prize Pool (90%): ₹<span id="prizePool"></span></p>
+<p>Admin (10%): ₹<span id="admin"></span></p>
+
+<h2>Prize Distribution</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Rank</th>
+        <th>Total Prize (₹)</th>
+        <th>Per Member (₹)</th>
+    </tr>
+    <tr>
+        <td>Rank 1</td>
+        <td id="r1Total"></td>
+        <td>-</td>
+    </tr>
+    <tr>
+        <td>Rank 2</td>
+        <td id="r2Total"></td>
+        <td>-</td>
+    </tr>
+    <tr>
+        <td>Rank 3</td>
+        <td id="r3Total"></td>
+        <td>-</td>
+    </tr>
+    <tr>
+        <td>Rank 4-7</td>
+        <td id="r4Total"></td>
+        <td id="r4Per"></td>
+    </tr>
+    <tr>
+        <td>Rank 8-11</td>
+        <td id="r8Total"></td>
+        <td id="r8Per"></td>
+    </tr>
+</table>
+
+<script>
+function calculate() {
+
+    let totalAmount = parseFloat(document.getElementById("totalAmount").value);
+    let entryFee = parseFloat(document.getElementById("entryFee").value);
+
+    if (entryFee <= 0) {
+        alert("Entry fee must be greater than 0");
+        return;
+    }
+
+    let members = totalAmount / entryFee;
+
+    // 90% Prize Pool
+    let prizePool = totalAmount * 0.90;
+
+    // Prize Distribution from 90%
+    let r1 = prizePool * 0.35;
+    let r2 = prizePool * 0.25;
+    let r3 = prizePool * 0.15;
+    let r4to7 = prizePool * 0.13;
+    let r8to11 = prizePool * 0.12;
+
+    // Admin gets remaining 10%
+    let totalPrize = r1 + r2 + r3 + r4to7 + r8to11;
+    let admin = totalAmount - totalPrize;
+
+    document.getElementById("members").innerText = members.toFixed(0);
+    document.getElementById("prizePool").innerText = totalPrize.toFixed(0);
+    document.getElementById("admin").innerText = admin.toFixed(0);
+
+    document.getElementById("r1Total").innerText = r1.toFixed(0);
+    document.getElementById("r2Total").innerText = r2.toFixed(0);
+    document.getElementById("r3Total").innerText = r3.toFixed(0);
+
+    document.getElementById("r4Total").innerText = r4to7.toFixed(0);
+    document.getElementById("r4Per").innerText = (r4to7 / 4).toFixed(0);
+
+    document.getElementById("r8Total").innerText = r8to11.toFixed(0);
+    document.getElementById("r8Per").innerText = (r8to11 / 4).toFixed(0);
+}
+
+calculate();
+</script>
+
+</body>
+</html>
